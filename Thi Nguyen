@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Knowledge Wings – Theology & Philosophy Resources</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Knowledge Wings – downloadable theology and philosophy notes, parish guidelines, templates, and lesson plans for teachers, students, and church leaders.">
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem 2rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left,#1f2937,#020617);
+      border: 1px solid #1f2937;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw, 2.7rem);
+      margin: 0 0 0.75rem;
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: #9ca3af;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid #1f2937;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #052e16;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+
+    .btn-outline:hover {
+      background: #111827;
+    }
+
+    .hero-card {
+      border-radius: 1.25rem;
+      border: 1px solid #1f2937;
+      background: #020617;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .hero-card li::before {
+      content: "●";
+      font-size: 0.6rem;
+      margin-right: 0.4rem;
+      color: #22c55e;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+      background: #020617;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .price {
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      border: 1px solid #374151;
+      color: #9ca3af;
+      margin-right: 0.25rem;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.9rem 1.5rem;
+      }
+
+      header {
+        position: static;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <div class="logo">Knowledge Wings</div>
+    <nav>
+      <ul>
+        <li><a href="#documents">Resources</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="badge">Theology · Philosophy · Church resources</div>
+      <h1>Ready-to-use notes, templates, and lesson plans for faith and reason.</h1>
+      <p>
+        Knowledge Wings offers downloadable theology and philosophy notes, parish guidelines,
+        templates, and lesson plans—made so catechists, teachers, and church leaders
+        don’t have to start from a blank page.
+      </p>
+      <div class="hero-actions">
+        <a href="#documents" class="btn-primary">Browse resources →</a>
+        <a href="#blog" class="btn-outline">Read the blog</a>
+      </div>
+      <p class="meta">Instant digital download · For educational and church use · Easily customizable</p>
+    </div>
+
+    <aside class="hero-card">
+      <h2>Most downloaded</h2>
+      <ul>
+        <li>RCIA overview & handouts pack – $24</li>
+        <li>Intro to Thomistic philosophy notes – $19</li>
+        <li>Parish policy manual template – $29</li>
+      </ul>
+      <p class="meta">Click any resource below to see full details and purchase.</p>
+    </aside>
+  </section>
+
+  <!-- DOCUMENTS / PRODUCTS -->
+  <section id="documents">
+    <h2>Downloadable resources</h2>
+    <p class="section-subtitle">
+      Notes, guidelines, templates, and lesson plans you can adapt for classrooms, parishes,
+      campus ministry, and personal study.
+    </p>
+
+    <div class="grid">
+      <!-- Document 1 -->
+      <article class="card">
+        <h3>Parish Policy & Procedures Manual (Template)</h3>
+        <p>
+          A structured, editable Word/Google Docs template covering governance, sacraments,
+          catechesis, safe environment, facility use, and more.
+        </p>
+        <div>
+          <span class="tag">Parish</span>
+          <span class="tag">Template</span>
+          <span class="tag">Editable</span>
+        </div>
+        <div class="price">$29</div>
+        <div class="hero-actions">
+          <!-- Replace with your real checkout/product URL -->
+          <a href="https://your-payment-link-here.com/parish-policy-manual" class="btn-primary">Buy now</a>
+          <a href="#blog" class="btn-outline">View sample sections</a>
+        </div>
+      </article>
+
+      <!-- Document 2 -->
+      <article class="card">
+        <h3>Thomistic Philosophy Lecture Notes (Bundle)</h3>
+        <p>
+          Clean, organized notes on metaphysics, ethics, and natural theology, suitable for
+          undergrad classes, seminarians, or serious lay students.
+        </p>
+        <div>
+          <span class="tag">Philosophy</span>
+          <span class="tag">Study notes</span>
+          <span class="tag">PDF</span>
+        </div>
+        <div class="price">$19</div>
+        <div class="hero-actions">
+          <a href="https://your-payment-link-here.com/thomistic-notes" class="btn-primary">Buy now</a>
+          <a href="#blog" class="btn-outline">Preview topics</a>
+        </div>
+      </article>
+
+      <!-- Document 3 -->
+      <article class="card">
+        <h3>Catechesis Lesson Plan Pack</h3>
+        <p>
+          Ready-to-teach lesson plans on core doctrines (Creed, sacraments, moral life, prayer)
+          with objectives, activities, and discussion prompts.
+        </p>
+        <div>
+          <span class="tag">Catechesis</span>
+          <span class="tag">Lesson plans</span>
+        </div>
+        <div class="price">$25</div>
+        <div class="hero-actions">
+          <a href="https://your-payment-link-here.com/catechesis-pack" class="btn-primary">Buy now</a>
+          <a href="#blog" class="btn-outline">See lesson outline</a>
+        </div>
+      </article>
+
+      <!-- Document 4 -->
+      <article class="card">
+        <h3>Bundle: Theology & Philosophy Library</h3>
+        <p>
+          Get all current Knowledge Wings documents—notes, templates, and lesson plans—at a
+          discounted bundle price, plus future updates to this bundle.
+        </p>
+        <div>
+          <span class="tag">Bundle</span>
+          <span class="tag">Best value</span>
+        </div>
+        <div class="price">$59</div>
+        <div class="hero-actions">
+          <a href="https://your-payment-link-here.com/full-library" class="btn-primary">Get the bundle</a>
+          <a href="#blog" class="btn-outline">What’s included</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <h2>From the Knowledge Wings blog</h2>
+    <p class="section-subtitle">
+      Short, practical reflections on teaching theology, studying philosophy, and serving the Church.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>How to Teach Difficult Doctrines Without Overwhelming People</h3>
+        <p>
+          A simple framework for breaking down complex ideas (like Trinity and grace) into
+          steps that real people can follow.
+        </p>
+        <p class="meta">5 min read · <a href="#">Read post →</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Turning Your Study Notes into Parish-Friendly Resources</h3>
+        <p>
+          Tips for adapting academic notes into handouts, lesson plans, and talks that land
+          in a parish or classroom setting.
+        </p>
+        <p class="meta">4 min read · <a href="#">Read post →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Knowledge Wings</h2>
+    <p class="section-subtitle">
+      Theology and philosophy are deep—your prep time is limited. Knowledge Wings exists to bridge that gap.
+    </p>
+    <p>
+      I’m [Your Name], and I’ve spent [X years] studying and teaching theology and philosophy in
+      [parishes / classrooms / seminaries / campus ministry]. These resources began as my own notes,
+      lesson plans, and parish documents. Over time, I refined them into tools that other teachers,
+      catechists, and pastoral leaders could adapt quickly.
+    </p>
+    <p>
+      Every resource is designed to be:
+      clear, faithful, practical, and easy to customize for your local context.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Knowledge Wings · All rights reserved ·
+  <a href="mailto:you@example.com">Contact</a>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
